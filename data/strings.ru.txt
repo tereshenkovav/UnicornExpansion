@@ -1,5 +1,5 @@
 Text_GameCaption=Экспансия единорогов
-Text_GameCaption1=Общедоступная демо-версия RTS
+Text_GameCaption1=Стратегия реального времени
 Text_Energy=Магия:
 Text_UnicornCount=Единороги:
 Text_NoPay=Без расходов
@@ -80,7 +80,7 @@ Text_Task=Задания миссии
 Text_Quit=Выход
 Text_PlayGame=Старт миссии
 Text_Training=Обучение
-Text_DemoCompany=Демо-кампания
+Text_FullCompany=Кампания
 Text_Challenge=Испытания
 Text_Continue=Продолжить
 Text_Restart=Заново

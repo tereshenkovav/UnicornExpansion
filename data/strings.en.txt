@@ -1,5 +1,5 @@
 Text_GameCaption=Expansion of unicorns
-Text_GameCaption1=Public demo RTS
+Text_GameCaption1=Real-time strategy
 Text_Energy=Magic:
 Text_UnicornCount=Unicorns:
 Text_NoPay=No magic
@@ -80,7 +80,7 @@ Text_Task=Mission tasks
 Text_Quit=Exit
 Text_PlayGame=Start mission
 Text_Training=Tutorial
-Text_DemoCompany=Demo-company
+Text_FullCompany=Campaign
 Text_Challenge=Challenges
 Text_Continue=Continue
 Text_Restart=Restart
