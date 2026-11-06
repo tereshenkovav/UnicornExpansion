@@ -106,3 +106,8 @@ sudo apt install libfuse2
 wget https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
 sudo install -m 0755 appimagetool-x86_64.AppImage /usr/local/bin/appimagetool-x86_64.AppImage
 ```
+
+## Ссылки на использованные материалы
+
+* Спрайты грибов - https://peterfield2006.itch.io/mushroom-sprite-pack
+* Текстуры территорий - https://markyjoe1990.itch.io/community-made-srpg-tileset-32x32
