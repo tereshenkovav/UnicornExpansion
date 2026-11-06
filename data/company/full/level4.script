@@ -1,0 +1,104 @@
+var game ;
+ 
+function initMap() {
+  game = new Game() ;
+  game.setSeed(51723657) ;
+  
+  game.setMushroomsPeriodGrown(16) ;
+
+  if (game.isHard1()) {
+    game.setMushroomsPeriodGrown(13) ;
+  }
+
+  if (game.isHard2()) {
+    game.setMushroomsPeriodGrown(10) ;
+  }
+
+  game.allowAction("MakeHarvester") ;
+  game.allowAction("MakeAttacker") ;
+  game.allowAction("MakeHealer") ;
+  game.allowAction("MakeRadar") ;
+  game.allowAction("DoRadar") ;
+  game.allowAction("UpgradeHarvester") ;
+  game.allowAction("UpgradeAttacker") ;
+  game.allowAction("UpgradeHealer") ;
+  game.allowAction("MakeShield") ;
+  game.allowAction("DoShield") ;
+  game.allowAction("MakeTowerAttack") ;
+  game.allowAction("MakeTowerHealer") ;
+  game.allowAction("MakeTowerHarvest") ;
+  game.allowAction("BuildUnicorn") ;
+  game.allowAction("ResearchWorkInAction") ;
+  game.allowAction("ResearchWorkInMoving") ;
+  game.allowAction("ResearchMagicEconomy") ;
+  game.allowAction("ResearchLongDist") ;
+  game.allowAction("ConstructMachine") ;
+  game.allowAction("UpgradePortal") ;
+  game.allowAction("BuildHouse") ;
+  game.allowAction("BuildStore") ;
+  game.allowAction("BuildAcademy") ;
+  game.allowAction("BuildMachinary") ;
+  game.allowAction("SetupBaseShield") ;
+
+  game.addPortal(5,5) ;
+  game.addStore(2,5) ;
+  game.addHouse(4,3) ;
+  game.addUnicorn(6,7) ;
+  game.addMachine(7,8) ;
+  game.clearFogAt(35,25,7) ;
+  game.clearFogAt(5,25,7) ;
+  game.clearFogAt(35,2,7) ;
+
+  game.setMushrooms(35,25,3) ;
+  game.setMushrooms(34,25,2) ;
+  game.setMushrooms(35,24,1) ;
+  game.setMushrooms(33,24,1) ;
+
+  game.setMushrooms(5,25,2) ;
+  game.setMushrooms(4,25,2) ;
+  game.setMushrooms(3,24,1) ;
+  game.setMushrooms(5,24,1) ;
+
+  game.setMushrooms(35,5,1) ;
+  game.setMushrooms(34,6,2) ;
+  game.setMushrooms(35,4,1) ;
+  game.setMushrooms(33,4,1) ;
+
+  game.addCrystalRich(28,2,900) ;
+  game.addCrystal(34,5,170) ;
+  game.addCrystalPoor(37,7,250) ;
+
+  game.addCrystal(21,11,300) ;
+
+  game.addCrystalRich(2,19,970) ;
+  game.addCrystal(8,26,520) ;
+  game.addCrystal(11,22,1080) ;
+  game.addCrystalPoor(16,24,790) ;
+  game.addCrystal(17,27,810) ;
+  game.addCrystalRich(20,21,400) ;
+  game.addCrystalPoor(24,25,1110) ;
+  game.addCrystal(29,28,380) ;
+  game.addCrystal(34,20,1090) ;
+  game.addCrystalPoor(37,23,680) ;
+
+  game.incEnergy(200) ;
+
+  game.setNewViewPoint(31,24) ;
+
+  game.addMessage("unicorn",10,"$Brief_1") ;
+
+  game.addNewTask("main","$MainTask") ;
+
+  return true ;
+}
+
+function Update() {
+}
+
+function isVictory() {
+  return (game.getEnergy()>=7000) ;
+}
+
+function isDefeat() {
+  return false ;
+}

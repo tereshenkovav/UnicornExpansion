@@ -662,9 +662,10 @@ void Game::update(float dt)
 		if (units[i].isComponent<ComponentClearFog>()) clearFogAt(units[i].getXY(), 6);
 	}
 	
-	// ќбновление урона от грибов дл€ единорогов
+	// ќбновление урона от грибов дл€ всех, кто получает урон от врагов
+	// Ёто не очень правильное решение, нужно сделать отдельный грибной компонент урона
 	for (int i = 0; i < units.size(); i++)
-		if (units[i].isComponent<ComponentUnicorn>())
+		if (units[i].isComponent<ComponentEnemyTarget>())
 			if (int stage = mushrooms.getMushroomStage(units[i].getXY().x, units[i].getXY().y); stage > 0) {
 				units[i].decHealth(stage * dt);
 				trySetUnderAttackEffect(units[i]);
