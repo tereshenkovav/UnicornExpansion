@@ -2,6 +2,25 @@
 #include <json/json.h>
 #include <fstream>
 #include <filesystem>
+#include <optional>
+
+// Разовый метод миграции прогресса
+// При запуске, если нет прогресса full, но есть прогресс demo, он копируется в full
+void UserProfile::copyProgressDemoToFullIfFirst()
+{
+	std::optional<CompanyProgress> demoprogress = std::nullopt;
+	std::optional<CompanyProgress> fullprogress = std::nullopt;
+
+	for (auto& p : progress) {
+		if (p.company == "demo") demoprogress = p;
+		if (p.company == "full") fullprogress = p;
+	}
+	if ((demoprogress) && (!fullprogress)) {
+		CompanyProgress newfull = *demoprogress;
+		newfull.company = "full";
+		progress.push_back(newfull);
+	}
+}
 
 bool UserProfile::isVoiceOn() const {
 	return voiceon;
@@ -61,6 +80,8 @@ void UserProfile::loadProfile(const std::string& filename)
 	for (int i = 0; i < jsonProfile["progress"].size(); i++)
 		progress.push_back({ jsonProfile["progress"][i]["company"].asString(),
 			jsonProfile["progress"][i]["nextlevel"].asInt() });
+
+	copyProgressDemoToFullIfFirst();
 }
 
 void UserProfile::saveProfile() const

@@ -19,6 +19,7 @@ private:
     std::vector<CompanyProgress> progress;
     Difficulty lastdifficulty = Difficulty::Norm;
     std::string filename;
+    void copyProgressDemoToFullIfFirst();
 protected:
 public:
     bool isVoiceOn() const ;
