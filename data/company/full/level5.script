@@ -1,0 +1,161 @@
+var game ;
+var uids ; 
+var TIME_LEFT ;
+
+function initMap() {
+  game = new Game() ;
+  game.setSeed(21734617) ;
+
+  // Обязательный вызов инициализации системы событий
+  initEvents() ;
+
+  addEvent(function() { return game.getTimer()==0 ; },
+    function() {
+      game.addMessage("unicorn",10,String::format(game.getText("Brief_2"),TIME_LEFT)) ;
+      game.startTimer(TIME_LEFT*60) ;
+
+      addEvent(function() { return game.getTimer()==0 ; },
+      function() {
+         game.addMessage("unicorn",7,"$Brief_3") ;
+         for (var uid in uids) {
+           game.setTargetToUnit(uid,25,20) ;
+         }
+         game.allowAction("BuildUnicorn") ;
+         game.allowAction("ResearchWorkInAction") ;
+         game.allowAction("ResearchWorkInMoving") ;
+         game.allowAction("ResearchMagicEconomy") ;
+         game.allowAction("ResearchLongDist") ;
+         game.allowAction("ConstructMachine") ;
+         game.allowAction("UpgradePortal") ;
+         game.allowAction("BuildHouse") ;
+         game.allowAction("BuildStore") ;
+         game.allowAction("BuildAcademy") ;
+         game.allowAction("BuildMachinary") ;
+         game.allowAction("SetupBaseShield") ;
+      }) ;      
+    }) ;
+
+  addEvent(function() { return game.getCountByComponent("Resource")==0; },
+    function() {
+      game.addMessage("unicorn",7,"$Brief_Second") ;
+      game.setTaskCompleted("second") ;
+    }) ;
+
+  game.startHiddenTimer(20) ;
+
+  TIME_LEFT = 9;
+  if (game.isHard1()) {
+     TIME_LEFT-=2 ;
+  }
+
+  if (game.isHard2()) {
+     TIME_LEFT-=2 ;
+  }
+
+  game.allowAction("MakeHarvester") ;
+  game.allowAction("MakeAttacker") ;
+  game.allowAction("MakeHealer") ;
+  game.allowAction("MakeRadar") ;
+  game.allowAction("DoRadar") ;
+  game.allowAction("UpgradeHarvester") ;
+  game.allowAction("UpgradeAttacker") ;
+  game.allowAction("UpgradeHealer") ;
+  game.allowAction("MakeShield") ;
+  game.allowAction("DoShield") ;
+  game.allowAction("MakeTowerAttack") ;
+  game.allowAction("MakeTowerHealer") ;
+  game.allowAction("MakeTowerHarvest") ;
+
+  game.addPortal(25,20) ;
+  game.addMachine(24,16) ;
+  game.addMachine(28,19) ;
+  game.addUnicorn(22,18) ;
+  game.addUnicorn(23,15) ;
+  game.addUnicorn(24,24) ;
+  game.addUnicorn(25,18) ;
+  game.addUnicorn(29,23) ;
+  game.addUnicorn(28,22) ;
+
+  uids = [] ;
+
+  uids.push(game.addEnemy1(40,5)) ;
+  uids.push(game.addEnemy1(42,3)) ;
+  uids.push(game.addEnemy1(46,2)) ;
+  uids.push(game.addEnemy2(42,4)) ;
+  uids.push(game.addEnemy1(41,2)) ;
+  uids.push(game.addEnemy1(45,4)) ;
+
+  uids.push(game.addEnemy2(20,3)) ;
+  uids.push(game.addEnemy2(23,5)) ;
+  uids.push(game.addEnemy3(24,4)) ;
+  uids.push(game.addEnemy2(20,5)) ;
+  uids.push(game.addEnemy2(25,2)) ;
+
+  uids.push(game.addEnemy3(7,6)) ;
+  uids.push(game.addEnemy3(3,4)) ;
+  uids.push(game.addEnemy2(4,7)) ;
+  uids.push(game.addEnemy3(2,9)) ;
+
+  uids.push(game.addEnemy1(40,33)) ;
+  uids.push(game.addEnemy1(39,35)) ;
+  uids.push(game.addEnemy1(46,31)) ;
+  uids.push(game.addEnemy2(42,32)) ;
+  uids.push(game.addEnemy1(41,34)) ;
+  uids.push(game.addEnemy1(45,33)) ;
+
+  uids.push(game.addEnemy1(10,32)) ;
+  uids.push(game.addEnemy1(2,34)) ;
+  uids.push(game.addEnemy1(6,35)) ;
+  uids.push(game.addEnemy1(2,32)) ;
+  uids.push(game.addEnemy2(7,38)) ;
+  uids.push(game.addEnemy1(5,34)) ;
+
+  uids.push(game.addEnemy2(10,22)) ;
+  uids.push(game.addEnemy2(2,25)) ;
+  uids.push(game.addEnemy3(6,24)) ;
+  uids.push(game.addEnemy3(2,21)) ;
+  uids.push(game.addEnemy2(7,27)) ;
+  uids.push(game.addEnemy2(5,23)) ;
+
+  uids.push(game.addEnemy3(40,25)) ;
+  uids.push(game.addEnemy2(42,20)) ;
+  uids.push(game.addEnemy3(46,21)) ;
+  uids.push(game.addEnemy3(42,23)) ;
+  uids.push(game.addEnemy2(47,28)) ;
+  uids.push(game.addEnemy2(45,24)) ;
+
+  game.addCrystalPoor(21,20,45) ;
+  game.addCrystalPoor(45,3,210) ;
+  game.addCrystalPoor(13,37,180) ;
+  game.addCrystalPoor(47,38,320) ;
+
+  game.incEnergy(800) ;
+
+  game.setNewViewPoint(25,20) ;
+
+  game.addMessage("unicorn",10,"$Brief_1") ;
+
+  game.addNewTask("main","$MainTask") ;
+  game.addNewTask("second","$SecondTask") ;
+
+  return true ;
+}
+
+function Update() {
+  processEvents() ;
+
+  if (game.getCountByComponent("Enemy")==0) {
+    game.setFlag("win") ;
+    game.addMessage("unicorn",10,"$Brief_Win") ;
+  }
+}
+
+function isVictory() {
+  return game.isFlag("win") ;
+}
+
+function isDefeat() {
+  if ((game.getCountByComponent("Unicorn")==0)&&
+      (game.getCountByComponent("Portal")==0)) { return true ; }
+  return false ;
+}
