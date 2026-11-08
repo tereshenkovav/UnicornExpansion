@@ -1,0 +1,78 @@
+var game ;
+
+function initMap() {
+  game = new Game() ;
+  game.setSeed(94678163) ;
+
+  game.setMushroomsPeriodGrown(80) ;
+
+  if (game.isHard1()) {
+    game.setMushroomsPeriodGrown(40) ;
+  }
+
+  if (game.isHard2()) {
+    game.setMushroomsPeriodGrown(20) ;
+  }
+
+  game.allowAction("MakeHarvester") ;
+  game.allowAction("MakeAttacker") ;
+  game.allowAction("MakeHealer") ;
+  game.allowAction("MakeRadar") ;
+  game.allowAction("MakeDetoxer") ;
+  game.allowAction("DoRadar") ;
+  game.allowAction("UpgradeHarvester") ;
+  game.allowAction("UpgradeAttacker") ;
+  game.allowAction("UpgradeHealer") ;
+  game.allowAction("MakeShield") ;
+  game.allowAction("DoShield") ;
+  game.allowAction("MakeTowerAttack") ;
+  game.allowAction("MakeTowerHealer") ;
+  game.allowAction("MakeTowerHarvest") ;
+  game.allowAction("BuildUnicorn") ;
+  game.allowAction("ResearchWorkInAction") ;
+  game.allowAction("ResearchWorkInMoving") ;
+  game.allowAction("ResearchMagicEconomy") ;
+  game.allowAction("ResearchLongDist") ;
+  game.allowAction("ConstructMachine") ;
+  game.allowAction("UpgradePortal") ;
+  game.allowAction("BuildHouse") ;
+  game.allowAction("BuildStore") ;
+  game.allowAction("BuildAcademy") ;
+  game.allowAction("BuildMachinary") ;
+  game.allowAction("SetupBaseShield") ;
+
+  game.addPortal(10,7) ;
+  game.addAcademy(7,10) ;
+  game.addUnicorn(32,26) ;
+  game.addUnicorn(29,25) ;
+  game.addUnicorn(33,23) ;
+  game.addUnicorn(31,24) ;
+
+  game.incEnergy(600) ;
+
+  game.setNewViewPoint(27,22) ;
+
+  game.addMessage("unicorn",7,"$Brief_1") ;
+
+  game.addNewTask("main","$MainTask") ;
+
+  return true ;
+}
+
+function Update() {
+
+  if (!game.isMushroomsExist()) {
+    game.setFlag("win") ;
+    game.addMessage("unicorn",10,"$Brief_Win") ;
+  }
+}
+
+function isVictory() {
+  return game.isFlag("win") ;
+}
+
+function isDefeat() {
+  if ((game.getCountByComponent("Unicorn")==0)&&
+      (game.getCountByComponent("Portal")==0)) { return true ; }
+  return false ;
+}
