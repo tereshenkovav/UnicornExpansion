@@ -4,7 +4,7 @@ function initMap() {
   game = new Game() ;
   game.setSeed(94678163) ;
 
-  game.setMushroomsPeriodGrown(80) ;
+  game.setMushroomsPeriodGrown(120) ;
 
   if (game.isHard1()) {
     game.setMushroomsPeriodGrown(40) ;
