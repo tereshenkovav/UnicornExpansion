@@ -52,8 +52,8 @@ function initMap() {
     game.addAcid(30,4) ;
   }
   game.addLair(6,3,"2a3b2a") ;
-  game.addLair(2,2,"2a2a") ;
-  game.addLair(4,9,"1a") ;
+  game.addLair(2,2,"3a2a") ;
+  game.addLair(4,9,"2a") ;
   game.addAcid(10,2) ;
   game.addAcid(9,4) ;
   game.addAcid(11,6) ;
