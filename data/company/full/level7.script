@@ -1,0 +1,103 @@
+var game ;
+var uidrich1 ;
+var uidrich2 ;
+
+function initMap() {
+  game = new Game() ;
+  game.setSeed(19653187) ;
+
+  game.allowAction("MakeHarvester") ;
+  game.allowAction("MakeAttacker") ;
+  game.allowAction("MakeHealer") ;
+  game.allowAction("MakeRadar") ;
+  game.allowAction("MakeDetoxer") ;
+  game.allowAction("DoRadar") ;
+  game.allowAction("UpgradeHarvester") ;
+  game.allowAction("UpgradeAttacker") ;
+  game.allowAction("UpgradeHealer") ;
+  game.allowAction("MakeShield") ;
+  game.allowAction("DoShield") ;
+  game.allowAction("MakeTowerAttack") ;
+  game.allowAction("MakeTowerHealer") ;
+  game.allowAction("MakeTowerHarvest") ;
+  game.allowAction("BuildUnicorn") ;
+  game.allowAction("ResearchWorkInAction") ;
+  game.allowAction("ResearchWorkInMoving") ;
+  game.allowAction("ResearchMagicEconomy") ;
+  game.allowAction("ResearchLongDist") ;
+  game.allowAction("ConstructMachine") ;
+  game.allowAction("UpgradePortal") ;
+  game.allowAction("BuildHouse") ;
+  game.allowAction("BuildStore") ;
+  game.allowAction("BuildAcademy") ;
+  game.allowAction("BuildMachinary") ;
+  game.allowAction("SetupBaseShield") ;
+
+  game.addPortal(55,18) ;
+  game.addAcademy(52,21) ;
+  game.addHouse(58,22) ;
+  game.addUnicorn(50,20) ;
+  game.addUnicorn(48,19) ;
+  game.addUnicorn(49,17) ;
+  game.addUnicorn(51,16) ;
+
+  uidrich1 = game.addCrystalRich(32,5,3100) ;
+  uidrich2 = game.addCrystalRich(35,15,2800) ;
+
+  game.clearFogAt(32,5,4) ;
+  game.clearFogAt(35,15,4) ;
+
+  if (game.isHard1()) {
+    game.addAcid(34,5) ;
+    game.addAcid(30,4) ;
+  }
+  game.addLair(6,3,"2a3b2a") ;
+  game.addLair(2,2,"2a2a") ;
+  game.addLair(4,9,"1a") ;
+  game.addAcid(10,2) ;
+  game.addAcid(9,4) ;
+  game.addAcid(11,6) ;
+  game.addAcid(8,8) ;
+  game.addAcid(6,11) ;
+  game.addAcid(5,13) ;
+  game.addAcid(2,16) ;
+  game.addAcid(5,1) ;
+  game.addAcid(4,5) ;
+  game.addAcid(2,11) ;
+  game.addAcid(2,8) ;
+  game.spawnEnemy2(2,6) ;
+  game.spawnEnemy3(10,3) ;
+  game.spawnEnemy2(6,8) ;
+  game.spawnEnemy2(10,7) ;
+  game.spawnEnemy3(2,11) ;
+  game.spawnEnemy3(7,10) ;
+  game.clearFogAt(5,5,7) ;
+
+  if (game.isHard2()) {
+    game.addLair(2,13,"3b4c3b4c") ;
+  }
+
+  game.incEnergy(250) ;
+
+  game.setNewViewPoint(9,7) ;
+
+  game.addMessage("unicorn",7,"$Brief_1") ;
+
+  game.addNewTask("main","$MainTask") ;
+
+  return true ;
+}
+
+function Update() {
+
+}
+
+function isVictory() {
+  return (!game.isUnitExist(uidrich1))&&(!game.isUnitExist(uidrich2)) ;
+}
+
+function isDefeat() {
+  if ((game.getCountByComponent("Unicorn")==0)&&
+      (game.getCountByComponent("Portal")==0)) { return true ; }
+  return false ;
+}
