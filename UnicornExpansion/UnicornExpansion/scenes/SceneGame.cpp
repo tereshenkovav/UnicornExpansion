@@ -165,8 +165,10 @@ void SceneGame::loadGame() {
     updateScale();
 
     // Обновление камеры здесь дублировано для того, чтобы установить её до вызова основного цикла, пока показано задание
-    if (auto newvp = game.getOnceNewViewPoint())
+    if (auto newvp = game.getOnceNewViewPoint()) {
         view.setCenter({ (float)(*newvp).x * BLOCKW, (float)(*newvp).y * BLOCKH });
+        fixCameraPosition();
+    }
 
     selector.unSelectAll();
 
@@ -761,8 +763,10 @@ void SceneGame::Update(float dt, const sf::Vector2i & mousePos, const std::vecto
     }
 
     // Обновление камеры если нужно
-    if (auto newvp = game.getOnceNewViewPoint())
+    if (auto newvp = game.getOnceNewViewPoint()) {
         view.setCenter({ (float)(*newvp).x * BLOCKW, (float)(*newvp).y * BLOCKH });
+        fixCameraPosition();
+    }
 
     fogbuilder.updateByGame(game);
 

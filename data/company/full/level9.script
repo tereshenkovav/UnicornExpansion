@@ -1,0 +1,163 @@
+var game ;
+var uid1 ;
+var uid2 ;
+var uid3 ;
+var uid4 ;
+
+var uidms ;
+
+var SIZE1 ;
+var SIZE2 ;
+var SIZE3 ;
+var SIZE4 ;
+
+var step ;
+
+function nextStep() {
+  step++ ;
+  if (step==1) {
+    game.addMessage("unicorn",10,"$Brief_FirstMonster") ;
+    uidms.push(game.spawnEnemy4(5,5)) ;
+    game.setNewViewPoint(5,5) ;
+    game.clearFogAt(5,5,5) ;
+    game.startHiddenTimer(20) ;
+  }
+  if (step==2) {
+    game.addMessage("unicorn",10,"$Brief_NextMonster2") ;
+    uidms.push(game.spawnEnemy4(35,35)) ;
+    uidms.push(game.spawnEnemy4(35,35)) ;
+    game.setNewViewPoint(35,35) ;
+    game.clearFogAt(35,35,5) ;
+    game.startHiddenTimer(20) ;
+  }
+  if (step==3) {
+    game.addMessage("unicorn",10,"$Brief_NextMonster3") ;
+    uidms.push(game.spawnEnemy4(5,35)) ;
+    uidms.push(game.spawnEnemy4(5,35)) ;
+    uidms.push(game.spawnEnemy4(5,35)) ;
+    game.setNewViewPoint(5,35) ;
+    game.clearFogAt(5,35,5) ;
+    game.startHiddenTimer(20) ;
+  }
+  if (step==4) {
+    game.addMessage("unicorn",10,"$Brief_NextMonster4") ;
+    uidms.push(game.spawnEnemy4(35,5)) ;
+    uidms.push(game.spawnEnemy4(35,5)) ;
+    uidms.push(game.spawnEnemy4(35,5)) ;
+    uidms.push(game.spawnEnemy4(35,5)) ;
+    game.setNewViewPoint(35,5) ;
+    game.clearFogAt(35,5,5) ;
+    game.startHiddenTimer(20) ;
+  }
+}
+
+function initMap() {
+  game = new Game() ;
+  game.setSeed(16235167) ;
+
+  // Обязательный вызов инициализации системы событий
+  initEvents() ;
+
+  SIZE1=830 ;
+  SIZE2=950 ;
+  SIZE3=630 ;
+  SIZE4=1070 ;
+
+  step = 0 ;
+  uidms = [] ;
+
+  addEvent(function() { return game.getCountByComponent("Resource")==0 },
+    function() {
+      game.addMessage("unicorn",10,"$Brief_Win") ;
+      game.setFlag("win") ;
+    }) ;
+
+  addEvent(function() { return game.getUnitHealth(uid1)<SIZE1/2 },
+    function() {
+      nextStep() ;
+    }) ;
+  addEvent(function() { return game.getUnitHealth(uid2)<SIZE2/2 },
+    function() {
+      nextStep() ;
+    }) ;
+  addEvent(function() { return game.getUnitHealth(uid3)<SIZE3/2 },
+    function() {
+      nextStep() ;
+    }) ;
+  addEvent(function() { return game.getUnitHealth(uid4)<SIZE4/2 },
+    function() {
+      nextStep() ;
+    }) ;
+
+  game.allowAction("MakeHarvester") ;
+  game.allowAction("MakeAttacker") ;
+  game.allowAction("MakeHealer") ;
+  game.allowAction("MakeRadar") ;
+  game.allowAction("MakeDetoxer") ;
+  game.allowAction("DoRadar") ;
+  game.allowAction("UpgradeHarvester") ;
+  game.allowAction("UpgradeAttacker") ;
+  game.allowAction("UpgradeHealer") ;
+  game.allowAction("MakeShield") ;
+  game.allowAction("DoShield") ;
+  game.allowAction("MakeTowerAttack") ;
+  game.allowAction("MakeTowerHealer") ;
+  game.allowAction("MakeTowerHarvest") ;
+  game.allowAction("BuildUnicorn") ;
+  game.allowAction("ResearchWorkInAction") ;
+  game.allowAction("ResearchWorkInMoving") ;
+  game.allowAction("ResearchMagicEconomy") ;
+  game.allowAction("ResearchLongDist") ;
+  game.allowAction("ConstructMachine") ;
+  game.allowAction("UpgradePortal") ;
+  game.allowAction("BuildHouse") ;
+  game.allowAction("BuildStore") ;
+  game.allowAction("BuildAcademy") ;
+  game.allowAction("BuildMachinary") ;
+  game.allowAction("SetupBaseShield") ;
+
+  game.addPortal(20,20) ;
+  game.addUnicorn(22,22) ;
+
+  uid1 = game.addCrystalRich(14,12,SIZE1) ;
+  uid2 = game.addCrystalRich(27,15,SIZE2) ;
+  uid3 = game.addCrystalRich(13,28,SIZE3) ;
+  uid4 = game.addCrystalRich(26,29,SIZE4) ;
+  game.clearFogAt(14,12,3) ; 
+  game.clearFogAt(27,15,3) ;
+  game.clearFogAt(13,28,3) ;
+  game.clearFogAt(26,29,3) ;
+
+  game.incEnergy(200) ;
+
+  game.setNewViewPoint(20,20) ;
+
+  game.addMessage("unicorn",10,"$Brief_1") ;
+
+  game.addNewTask("main","$MainTask") ;
+
+  return true ;
+}
+
+function Update() {
+  processEvents() ;
+
+  if ((game.getTimer()<=0)&&(uidms.length>0)) {
+    for (var uid in uidms) {
+      if (game.isUnitExist(uid)) {
+        game.setTargetToUnit(uid,20,20) ;
+      }
+    }
+    uidms.clear() ;
+  }
+}
+
+function isVictory() {
+  return game.isFlag("win") ;
+}
+
+function isDefeat() {
+  if ((game.getCountByComponent("Unicorn")==0)&&
+      (game.getCountByComponent("Portal")==0)) { return true ; }
+  return false ;
+}
