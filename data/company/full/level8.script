@@ -1,0 +1,134 @@
+var game ;
+var portal_uids ;
+var portal_cleared ;
+
+function isNoPortals() {
+  for (var uid in portal_uids) {
+    if (game.isUnitExist(uid)) {
+      return false ;
+    }
+  }
+  return true ;
+}
+
+function initMap() {
+  game = new Game() ;
+  game.setSeed(64906581) ;
+
+  // Обязательный вызов инициализации системы событий
+  initEvents() ;
+
+  addEvent(function() { return isNoPortals() },
+    function() {
+      game.addMessage("unicorn",10,"$Brief_Comp1") ;
+      game.setTaskCompleted("main2") ;
+      game.setFlag("task2") ;
+    }) ;
+
+  addEvent(function() { return !game.isMushroomsExist() },
+    function() {
+      game.addMessage("unicorn",10,"$Brief_Comp2") ;
+      game.setTaskCompleted("main1") ;
+      game.setFlag("task1") ;
+    }) ;
+
+  game.allowAction("MakeHarvester") ;
+  game.allowAction("MakeAttacker") ;
+  game.allowAction("MakeHealer") ;
+  game.allowAction("MakeRadar") ;
+  game.allowAction("MakeDetoxer") ;
+  game.allowAction("DoRadar") ;
+  game.allowAction("UpgradeHarvester") ;
+  game.allowAction("UpgradeAttacker") ;
+  game.allowAction("UpgradeHealer") ;
+  game.allowAction("MakeShield") ;
+  game.allowAction("DoShield") ;
+  game.allowAction("MakeTowerAttack") ;
+  game.allowAction("MakeTowerHealer") ;
+  game.allowAction("MakeTowerHarvest") ;
+  game.allowAction("BuildUnicorn") ;
+  game.allowAction("ResearchWorkInAction") ;
+  game.allowAction("ResearchWorkInMoving") ;
+  game.allowAction("ResearchMagicEconomy") ;
+  game.allowAction("ResearchLongDist") ;
+  game.allowAction("ConstructMachine") ;
+  game.allowAction("UpgradePortal") ;
+  game.allowAction("BuildHouse") ;
+  game.allowAction("BuildStore") ;
+  game.allowAction("BuildAcademy") ;
+  game.allowAction("BuildMachinary") ;
+  game.allowAction("SetupBaseShield") ;
+
+  game.addPortal(25,12) ;
+  game.addAcademy(22,11) ;
+  game.addMachinary(28,14) ;
+  game.addHouse(24,8) ;
+  game.addStore(26,17) ;
+  game.addUnicorn(19,12) ;
+  game.addMachine(30,11) ;
+  game.addMachine(28,12) ;
+
+  portal_uids = [] ;
+  portal_uids.push(game.addLair(4,6,"3a")) ;
+  portal_uids.push(game.addLair(6,3,"3a4a")) ;
+  portal_uids.push(game.addLair(3,19,"3a5b")) ;
+
+  game.addAcid(10,2) ;
+  game.addAcid(4,23) ;
+
+  game.spawnEnemy2(3,5) ;
+  game.spawnEnemy3(9,2) ;
+
+  game.spawnEnemy1(2,17) ;
+  game.spawnEnemy1(4,18) ;
+  game.spawnEnemy1(8,20) ;
+  game.spawnEnemy1(6,22) ;
+
+  game.addCrystalPoor(25,2,920) ;
+  game.addCrystalPoor(23,5,730) ;
+  game.addCrystalPoor(27,8,470) ;
+  game.addCrystalPoor(24,18,540) ;
+  game.addCrystalPoor(21,20,510) ;
+  game.addCrystalPoor(27,22,850) ;
+
+  game.addCrystalPoor(3,12,450) ;
+
+  if (game.isHard1()) {
+    portal_uids.push(game.addLair(7,22,"3a5b6c")) ;
+  }
+  if (game.isHard2()) {
+    game.addAcid(11,5) ;
+    game.addAcid(3,3) ;
+
+    game.addAcid(11,19) ;
+    game.addAcid(7,20) ;
+  }
+
+  game.incEnergy(450) ;
+
+  game.setNewViewPoint(25,12) ;
+
+  game.addMessage("unicorn",7,"$Brief_1") ;
+
+  game.addNewTask("main1","$MainTask1") ;
+  game.addNewTask("main2","$MainTask2") ;
+
+  portal_cleared = false ;
+
+  return true ;
+}
+
+function Update() {
+  processEvents() ;
+
+}
+
+function isVictory() {
+  return game.isFlag("task1")&&game.isFlag("task2");
+}
+
+function isDefeat() {
+  if ((game.getCountByComponent("Unicorn")==0)&&
+      (game.getCountByComponent("Portal")==0)) { return true ; }
+  return false ;
+}

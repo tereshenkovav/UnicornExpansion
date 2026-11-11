@@ -25,15 +25,15 @@
     },
     "ResearchWorkInAction": {
         "Price": 200,
-        "Time": 50
+        "Time": 40
     },
     "ResearchWorkInMoving": {
         "Price": 150,
-        "Time": 40
+        "Time": 30
     },
     "ResearchMagicEconomy": {
-        "Price": 250,
-        "Time": 70
+        "Price": 150,
+        "Time": 20
     },
     "ResearchLongDist": {
         "Price": 100,
