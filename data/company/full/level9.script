@@ -25,7 +25,9 @@ function nextStep() {
   if (step==2) {
     game.addMessage("unicorn",10,"$Brief_NextMonster2") ;
     uidms.push(game.spawnEnemy4(35,35)) ;
-    uidms.push(game.spawnEnemy4(35,35)) ;
+    if (game.isHard1()) {
+      uidms.push(game.spawnEnemy4(35,35)) ;
+    }
     game.setNewViewPoint(35,35) ;
     game.clearFogAt(35,35,5) ;
     game.startHiddenTimer(20) ;
@@ -34,7 +36,9 @@ function nextStep() {
     game.addMessage("unicorn",10,"$Brief_NextMonster3") ;
     uidms.push(game.spawnEnemy4(5,35)) ;
     uidms.push(game.spawnEnemy4(5,35)) ;
-    uidms.push(game.spawnEnemy4(5,35)) ;
+    if (game.isHard1()) {
+      uidms.push(game.spawnEnemy4(5,35)) ;
+    }
     game.setNewViewPoint(5,35) ;
     game.clearFogAt(5,35,5) ;
     game.startHiddenTimer(20) ;
@@ -43,8 +47,10 @@ function nextStep() {
     game.addMessage("unicorn",10,"$Brief_NextMonster4") ;
     uidms.push(game.spawnEnemy4(35,5)) ;
     uidms.push(game.spawnEnemy4(35,5)) ;
-    uidms.push(game.spawnEnemy4(35,5)) ;
-    uidms.push(game.spawnEnemy4(35,5)) ;
+    if (game.isHard1()) {
+      uidms.push(game.spawnEnemy4(35,5)) ;
+      uidms.push(game.spawnEnemy4(35,5)) ;
+    }
     game.setNewViewPoint(35,5) ;
     game.clearFogAt(35,5,5) ;
     game.startHiddenTimer(20) ;
@@ -58,10 +64,18 @@ function initMap() {
   // Обязательный вызов инициализации системы событий
   initEvents() ;
 
-  SIZE1=830 ;
-  SIZE2=950 ;
-  SIZE3=630 ;
-  SIZE4=1070 ;
+  SIZE1=830+300 ;
+  SIZE2=950+300 ;
+  SIZE3=630+300 ;
+  SIZE4=1070+300 ;
+
+  if (game.isHard1()) {
+     SIZE1-=150 ; SIZE2-=150 ; SIZE3-=150 ; SIZE4-=150 ;
+  }
+
+  if (game.isHard2()) {
+     SIZE1-=150 ; SIZE2-=150 ; SIZE3-=150 ; SIZE4-=150 ;
+  }
 
   step = 0 ;
   uidms = [] ;
