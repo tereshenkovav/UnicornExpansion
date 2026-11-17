@@ -7,4 +7,6 @@ Brief_2=Great, the monsters won't bother us anymore. We continue to mine the cry
 Brief_3=The crystal has been completely extracted. The task is completed!
 Brief_3_Win=The crystal has been completely extracted and we have harvest enough magic. The task is completed!
 Brief_3_Fail=The crystal is completely extracted, but there is too little magic. Our mission is a failure.
-Brief_Alert=It looks like crystal mining attracts enemies. Be ready.
+Brief_Alert1=It looks like crystal mining attracts enemies. Be ready.
+Brief_Alert2=I see a new group of monsters.
+Brief_Alert3=The enemys are coming.

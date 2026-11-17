@@ -1,5 +1,6 @@
 var game ;
 var uidrich ;
+var uidms ;
  
 function initMap() {
   game = new Game() ;
@@ -8,35 +9,43 @@ function initMap() {
   // Обязательный вызов инициализации системы событий
   initEvents() ;
 
+  uidms = [] ;
+
   addEvent(function() { return game.getUnitHealth(uidrich)<3000 },
     function() {
-      game.setNewViewPoint(37,37) ;
-      game.addMessage("unicorn",10,"$Brief_Alert") ;
-      game.spawnEnemy1(35,35) ;
-      game.spawnEnemy1(39,35) ;
-      game.spawnEnemy1(35,39) ;
-      game.spawnEnemy1(39,39) ;
+      game.setNewViewPoint(48,48) ;
+      game.clearFogAt(48,48,5) ;
+      game.addMessage("unicorn",10,"$Brief_Alert1") ;
+      uidms.push(game.spawnEnemy1(48,48)) ;
+      uidms.push(game.spawnEnemy1(47,47)) ;
+      uidms.push(game.spawnEnemy1(47,48)) ;
+      uidms.push(game.spawnEnemy1(46,47)) ;
+      game.startHiddenTimer(20) ;
     }) ;
 
   if (game.isHard1()) {
   addEvent(function() { return game.getUnitHealth(uidrich)<2000 },
     function() {
-      game.setNewViewPoint(37,37) ;
-      game.spawnEnemy1(35,35) ;
-      game.spawnEnemy1(39,35) ;
-      game.spawnEnemy2(35,39) ;
-      game.spawnEnemy2(39,39) ;
+      game.setNewViewPoint(48,48) ;
+      game.addMessage("unicorn",10,"$Brief_Alert2") ;
+      uidms.push(game.spawnEnemy1(48,47)) ;
+      uidms.push(game.spawnEnemy1(46,48)) ;
+      uidms.push(game.spawnEnemy2(48,46)) ;
+      uidms.push(game.spawnEnemy2(47,47)) ;
+      game.startHiddenTimer(20) ;
     }) ;
   }
 
   if (game.isHard2()) {
   addEvent(function() { return game.getUnitHealth(uidrich)<1000 },
     function() {
-      game.setNewViewPoint(37,37) ;
-      game.spawnEnemy3(35,35) ;
-      game.spawnEnemy3(39,35) ;
-      game.spawnEnemy2(35,39) ;
-      game.spawnEnemy2(39,39) ;
+      game.setNewViewPoint(48,48) ;
+      game.addMessage("unicorn",10,"$Brief_Alert3") ;
+      uidms.push(game.spawnEnemy3(47,47)) ;
+      uidms.push(game.spawnEnemy3(47,48)) ;
+      uidms.push(game.spawnEnemy2(47,46)) ;
+      uidms.push(game.spawnEnemy2(48,47)) ;
+      game.startHiddenTimer(20) ;
     }) ;
   }
 
@@ -120,6 +129,16 @@ function Update() {
        game.addMessage("unicorn",10,"$Brief_3") ;
      }
   }
+
+  if ((game.getTimer()<=0)&&(uidms.length>0)) {
+    for (var uid in uidms) {
+      if (game.isUnitExist(uid)) {
+        game.setTargetToUnit(uid,37,37) ;
+      }
+    }
+    uidms.clear() ;
+  }
+
 }
 
 function isVictory() {
