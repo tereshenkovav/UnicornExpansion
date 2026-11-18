@@ -9,6 +9,7 @@
 struct CompanyProgress {
     std::string company;
     int nextlevel;
+    int levelforplay;
 };
 
 class UserProfile: public sfge::Profile
@@ -31,5 +32,7 @@ public:
     void loadProfile(const std::string & filename);
     void saveProfile() const;
     int getNextLevel(const std::string& company) const;
+    int getPlayLevel(const std::string& company) const;
     void setLevelCompleted(const std::string& company, int level);
+    void setLevelPlayed(const std::string& company, int level);
 };

@@ -79,7 +79,8 @@ void UserProfile::loadProfile(const std::string& filename)
 	progress.clear();
 	for (int i = 0; i < jsonProfile["progress"].size(); i++)
 		progress.push_back({ jsonProfile["progress"][i]["company"].asString(),
-			jsonProfile["progress"][i]["nextlevel"].asInt() });
+			jsonProfile["progress"][i]["nextlevel"].asInt(),
+			jsonProfile["progress"][i]["levelforplay"].asInt() });
 
 	copyProgressDemoToFullIfFirst();
 }
@@ -107,6 +108,7 @@ void UserProfile::saveProfile() const
 		Json::Value company;
 		company["company"] = p.company;
 		company["nextlevel"] = p.nextlevel;
+		company["levelforplay"] = p.levelforplay;
 		jsonProgress.append(company);
 	}
 	jsonProfile["progress"] = jsonProgress;
@@ -124,12 +126,30 @@ int UserProfile::getNextLevel(const std::string& company) const
 	return 0;
 }
 
+int UserProfile::getPlayLevel(const std::string& company) const
+{
+	for (auto& p : progress)
+		if (p.company == company) return p.levelforplay;
+	return getNextLevel(company);
+}
+
 void UserProfile::setLevelCompleted(const std::string& company, int level)
 {
 	for (int i = 0; i < progress.size(); i++)
 		if (progress[i].company == company) {
 			progress[i].nextlevel = std::max(progress[i].nextlevel,level + 1);
+			progress[i].levelforplay = level + 1;
 			return;
 		}
-	progress.push_back({ company,level + 1 });
+	progress.push_back({ company,level + 1, level + 1 });
+}
+
+void UserProfile::setLevelPlayed(const std::string& company, int level)
+{
+	for (int i = 0; i < progress.size(); i++)
+		if (progress[i].company == company) {
+			progress[i].levelforplay = level;
+			return;
+		}
+	progress.push_back({ company,level + 1, level + 1 });
 }

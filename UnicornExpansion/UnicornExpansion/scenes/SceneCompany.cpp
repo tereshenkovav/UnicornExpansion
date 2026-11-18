@@ -13,6 +13,8 @@ void SceneCompany::doSelectLevel(int i)
 
     selectedlevel = i;
     companyinfo = companylevels[i] + "\\n\\n"+ readAllTextFromFile(comp.getLevelBriefFileName(selectedlevel), "Unknown briefing", "\\n");
+    userprofile->setLevelPlayed(company, i);
+    userprofile->saveProfile();
 }
 
 SceneCompany::SceneCompany(const std::string& company)
@@ -110,9 +112,9 @@ void SceneCompany::Init() {
             buttons.back()->setOnClick([this, i]() { doSelectLevel(i); });
         }
 
-    if (userprofile->getNextLevel(company) >= comp.getLevelCount())
+    if (userprofile->getPlayLevel(company) >= comp.getLevelCount())
         doSelectLevel(comp.getLevelCount() - 1);
     else
-        doSelectLevel(userprofile->getNextLevel(company));
+        doSelectLevel(userprofile->getPlayLevel(company));
 
 }
