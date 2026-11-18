@@ -151,5 +151,5 @@ void UserProfile::setLevelPlayed(const std::string& company, int level)
 			progress[i].levelforplay = level;
 			return;
 		}
-	progress.push_back({ company,level + 1, level + 1 });
+	progress.push_back({ company, level, level });
 }
