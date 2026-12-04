@@ -1,0 +1,6 @@
+MapName=Hammer and anvil
+MainTask1=Clear the area of mushrooms
+MainTask2=Destroy all enemy portals
+Brief_1=It would be nice to find enemy portals and mushrooms before acting. At least, resources are very close, although of poor quality.
+Brief_Comp1=Great, the portals are over.
+Brief_Comp2=Mushrooms are no longer a threat to the portal.

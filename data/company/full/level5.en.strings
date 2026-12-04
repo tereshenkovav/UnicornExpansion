@@ -1,0 +1,8 @@
+MapName=Big hunt
+MainTask=Destroy all monsters on the map
+SecondTask=Find and harvest crystals (optional)
+Brief_1=We have some magic to work with. Let's get to it!\n...\nThey said that the resources had been exhausted, but I see small crystals. Perhaps we should find more.
+Brief_2=I just received a message. The portal is planned to be restarted in {0} minutes. Not good, last time monsters attacked the active portal. You need to be in time before the portal opens or prepare your defense.
+Brief_3=The portal is active. Let's defend ourselves!
+Brief_Second=Great, the magic we have obtained will be useful to us.
+Brief_Win=There's nothing else to do here. Let's go to the portal.
